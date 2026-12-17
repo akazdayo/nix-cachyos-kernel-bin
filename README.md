@@ -1,9 +1,8 @@
 # nix-cachyos-kernel-bin
 
-[CachyOS のカーネル](https://wiki.cachyos.org/features/kernel/)を NixOS で使うための flake です。
-公式の x86_64 バイナリを使用します。
+A Nix flake for using official [CachyOS kernel](https://wiki.cachyos.org/features/kernel/) binaries on x86_64 NixOS systems.
 
-## 使い方
+## Usage
 
 ```nix
 inputs.cachyos = {
@@ -16,9 +15,9 @@ inputs.cachyos = {
 boot.kernelPackages = pkgs.linuxPackages_cachyos;
 ```
 
-## 対応フレーバー
+## Supported kernel flavors
 
-- 標準 (`pkgs.linuxPackages_cachyos`)
+- Default (`pkgs.linuxPackages_cachyos`)
 - BMQ (`pkgs.linuxPackages_cachyos-bmq`)
 - BORE (`pkgs.linuxPackages_cachyos-bore`)
 - Deckify (`pkgs.linuxPackages_cachyos-deckify`)
@@ -29,12 +28,12 @@ boot.kernelPackages = pkgs.linuxPackages_cachyos;
 - RT BORE (`pkgs.linuxPackages_cachyos-rt-bore`)
 - Server (`pkgs.linuxPackages_cachyos-server`)
 
-## パッケージの検証
+## Package verification
 
-カーネルとヘッダーの両方で、SHA-256 ハッシュと PGP 署名を検証します。
+The flake verifies SHA-256 hashes and PGP signatures for both the kernel and its headers.
 
-## ライセンス
+## License
 
-[GPL-2.0-only](LICENSE)。[kernel.nix](kernel.nix) は [xddxdd/nix-cachyos-kernel](https://github.com/xddxdd/nix-cachyos-kernel/blob/master/eac/kernel.nix) をもとにしています。
+[GPL-2.0-only](LICENSE). [kernel.nix](kernel.nix) is based on [xddxdd/nix-cachyos-kernel](https://github.com/xddxdd/nix-cachyos-kernel/blob/master/eac/kernel.nix).
 
-[akazdayo/proton-nix](https://github.com/akazdayo/proton-nix) をもとにした更新ワークフローには [MIT License](.github/workflows/LICENSE.proton-nix) が適用されます。
+The update workflow is adapted from [akazdayo/proton-nix](https://github.com/akazdayo/proton-nix) and is licensed under the [MIT License](.github/workflows/LICENSE.proton-nix).
