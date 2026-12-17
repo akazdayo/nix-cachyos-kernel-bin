@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# Adapted from akazdayo/proton-nix (see LICENSE.proton-nix).
+name: Update CachyOS binaries
+
+on:
+  schedule:
+    - cron: "23 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cachyos
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update upstream release pins
+        run: |
+          python3 -B -m unittest discover -s tests
+          python3 scripts/update.py
+
+      - name: Check for updates
+        id: changes
+        run: |
+          git add -- release.json configs
+          if ! git diff --cached --quiet -- release.json configs; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        if: steps.changes.outputs.updated == 'true'
+
+      - name: Validate flake
+        if: steps.changes.outputs.updated == 'true'
+        shell: bash
+        run: |
+          nix flake check -L
+
+      - name: Commit and push
+        if: steps.changes.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update upstream CachyOS binaries"
+          git push origin HEAD
