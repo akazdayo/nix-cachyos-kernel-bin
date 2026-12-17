@@ -13,6 +13,25 @@
         p: lib.mapAttrs (pname: release: p.callPackage ./kernel.nix { inherit pname release; }) releases;
       kernels = kernelsFor pkgs;
       packageSet = name: "linuxPackages_" + lib.removePrefix "linux-" name;
+      externalModule =
+        name: kernel:
+        pkgs.runCommandCC "external-module-${name}"
+          {
+            nativeBuildInputs = kernel.moduleBuildDependencies ++ [ pkgs.kmod ];
+          }
+          ''
+            dir=${kernel.dev}/lib/modules/${kernel.modDirVersion}
+            echo 'obj-m := cachyos_probe.o' > Makefile
+            cat > cachyos_probe.c <<'EOF'
+            #include <linux/module.h>
+            MODULE_DESCRIPTION("CachyOS external module build test");
+            MODULE_LICENSE("GPL");
+            EOF
+            make -C "$dir/source" O="$dir/build" M="$PWD" ${lib.escapeShellArgs kernel.commonMakeFlags} modules
+            test "$(modinfo -F vermagic cachyos_probe.ko | cut -d ' ' -f1)" = "${kernel.modDirVersion}"
+            make -C "$dir/source" O="$dir/build" M="$PWD" ${lib.escapeShellArgs kernel.commonMakeFlags} \
+              INSTALL_MOD_PATH="$out" DEPMOD=true modules_install
+          '';
       checkModules =
         name:
         pkgs.makeModulesClosure {
@@ -23,11 +42,13 @@
                 ({ pkgs, ... }: {
                   nixpkgs.overlays = [ self.overlays.default ];
                   boot.kernelPackages = pkgs.${packageSet name};
+                  boot.extraModulePackages = [ (externalModule name pkgs.${name}) ];
                   system.stateVersion = "26.05";
                 })
               ];
             }).config.system.modulesTree;
           rootModules = [
+            "cachyos_probe"
             "virtio_blk"
             "ext4"
             "uas"

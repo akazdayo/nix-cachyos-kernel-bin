@@ -4,6 +4,13 @@
 {
   lib,
   stdenv,
+  autoPatchelfHook,
+  binutils-unwrapped,
+  elfutils,
+  llvmPackages_23,
+  openssl_4_1,
+  xxhash,
+  zlib,
   fetchurl,
   linuxManualConfig,
   gnupg,
@@ -20,8 +27,14 @@ let
   fetch = package: fetchurl { inherit (package) url sha256; };
   src = fetch release.kernel;
   headers = fetch release.headers;
-  # Reuse nixpkgs' config parser without building a kernel.
+  # External modules must use the compiler family recorded in the headers.
+  useClang = lib.hasInfix "\nCONFIG_CC_IS_CLANG=y\n" (builtins.readFile configfile);
   metadata = linuxManualConfig {
+    stdenv = if useClang then llvmPackages_23.stdenv else stdenv;
+    extraMakeFlags = lib.optionals useClang [
+      "LD=${llvmPackages_23.lld}/bin/ld.lld"
+      "LLVM=1"
+    ];
     inherit version modDirVersion src;
     inherit configfile;
   };
@@ -35,9 +48,19 @@ stdenv.mkDerivation {
     "modules"
   ];
   nativeBuildInputs = [
+    autoPatchelfHook
     zstd
     gnupg
     kmod
+  ];
+  buildInputs = [
+    binutils-unwrapped
+    elfutils
+    openssl_4_1
+    stdenv.cc.cc.lib
+    xxhash
+    zlib
+    zstd
   ];
   dontUnpack = true;
   dontFixup = true;
@@ -55,10 +78,19 @@ stdenv.mkDerivation {
     build="$dev/$dir/build"
     test "$(cat "$build/include/config/kernel.release")" = "${modDirVersion}"
     cmp "$build/.config" ${configfile}
+    # CachyOS ships a single prepared tree and dynamically linked host tools.
+    ln -s build "$dev/$dir/source"
+    autoPatchelf "$build/scripts" "$build/tools"
+    if test -d "$build/rust"; then
+      autoPatchelf "$build/rust"
+    fi
     ln -s "$build/vmlinux" "$dev/vmlinux"
     cp "$build/System.map" "$out/System.map"
     mv "$modules/$dir/vmlinuz" "$out/bzImage"
     rm -f "$modules/$dir/pkgbase"
+    # The shipped modules are already signed by CachyOS. NixOS appends
+    # external module certificates to this list when merging module trees.
+    touch "$modules/$dir/modules.cer"
     depmod -b "$modules" "${modDirVersion}"
     test -s "$modules/$dir/modules.dep"
     test -s "$out/bzImage"
