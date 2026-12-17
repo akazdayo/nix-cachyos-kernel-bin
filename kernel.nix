@@ -3,7 +3,7 @@
 # Modified 2026-12-17: CachyOS binaries, pinned config and build-time ABI checks.
 {
   lib,
-  stdenvNoCC,
+  stdenv,
   fetchurl,
   linuxManualConfig,
   gnupg,
@@ -26,7 +26,7 @@ let
     inherit configfile;
   };
 in
-stdenvNoCC.mkDerivation {
+stdenv.mkDerivation {
   inherit pname;
   inherit version src;
   outputs = [
