@@ -14,6 +14,9 @@
   fetchurl,
   linuxManualConfig,
   gnupg,
+  gmp,
+  mpfr,
+  libmpc,
   kmod,
   zstd,
   pname,
@@ -54,6 +57,9 @@ stdenv.mkDerivation {
     kmod
   ];
   buildInputs = [
+    gmp
+    mpfr
+    libmpc
     binutils-unwrapped
     elfutils
     openssl_4_1
@@ -78,6 +84,16 @@ stdenv.mkDerivation {
     build="$dev/$dir/build"
     test "$(cat "$build/include/config/kernel.release")" = "${modDirVersion}"
     cmp "$build/.config" ${configfile}
+    # The bundled GCC plugins were built against CachyOS's GCC. Rebuild them
+    # with the compiler NixOS uses for external modules.
+    for plugin in "$build"/scripts/gcc-plugins/*.so; do
+      test -e "$plugin" || continue
+      g++ -shared -fPIC -fno-rtti -fno-exceptions -Wno-narrowing \
+        -include "$build/include/linux/compiler-version.h" \
+        -DPLUGIN_VERSION='"${version}"' \
+        -I "$(gcc -print-file-name=plugin)/include" \
+        -o "$plugin" "''${plugin%.so}.c"
+    done
     # CachyOS ships a single prepared tree and dynamically linked host tools.
     ln -s build "$dev/$dir/source"
     autoPatchelf "$build/scripts" "$build/tools"

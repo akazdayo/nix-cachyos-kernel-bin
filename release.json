@@ -85,17 +85,17 @@
   },
   "linux-cachyos-lts": {
     "headers": {
-      "pgpSig": "iQGzBAABCgAdFiEEiC3P5I4gUdSOJWKr87YHSI2zWkcFAmsRgIEACgkQ87YHSI2zWkeCBAv9HI/I1HFVRnRNYao8G2l7k2usdMARb7JuY1c1LNet+Pz/A2ARLWtD9Qib42L1ZT7HcBcRCiOBbiXtoTWV7XIstcU5VriPgo1CNIwTi7NT7Z+QpaCDNCeWeFHh1ub1XrlI7/ZMPFMKy1o8CQsienXoKwFoyF0H5PY1l53dgEEEaYwB00D7YCkirf6diRz/duw+4Km0bUbSaVfHpGTy4QC+SyR8AWfVnhofQWAEuzfjWPaH5HkWQlRGekHzmVpq/IeIDqXHYqVqCPQJshDzLwOERoUIfk5LqaHf0iSJL85D/Ce05krb99zMWJhM5kM74ewyhYzqJj6M/Dj5qIbf3x5SLOEZyyIcnHNPQxjrVf/E/j4vKLroUyb4x+y+JJH30XROPaH7ImW3/0pt/AzYpXFMQW0oQcGB5Jzr/1rwj1omZMQOPBk57S0DLsm+03IGDT0ErnZTo4o2qOOx5rWzOYC1jl/0qicpvBE+h4mbKoSjnVuY1HzaU36nOvOru4JW4vim",
-      "sha256": "515a1e577ae12ba4b27e99c9fa6688c723f8a3c958cf1a3ec14de5c9c7744c6c",
-      "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-lts-headers-6.18.66-2-x86_64.pkg.tar.zst"
+      "pgpSig": "iQGzBAABCgAdFiEEiC3P5I4gUdSOJWKr87YHSI2zWkcFAmsj/WoACgkQ87YHSI2zWkc19gwAow7vgSZqspNwPFiiG9Q0OER+mrD5rqSmZOusJQbfIIOyBolGCslUWYeMDPEWYYDubJtvU5jqCY88Obx/0sZE+rwCG5NNW4T893zj0UFGvY9K57Dic7ljq1zilFOkWAo5cM3P9I1BJbwogs37iCKnhEq2bZBxilC/QD1JDQcQyonuyWKoJXLvQfX8E64s6frncaN07lsA3vXt3W+VyWrMoVHrR8GJGTm4rvztuTNTWqZpOzCyyHllGxWKwTLQXQe0sJ99Ob371BxRRHJSNSbLa8pchtdNENgY3YBw4X9xNhj4wvbepdRn+8c27y5Ps3ZnFT3qL1rxZha3U+OIJdwatmKMX0rUK9bP+Qf6numwt4+UUsxsU6DyFiHQwe2MXVkZtDwzVrHIf4ZrJFvs9Hl45Y9+dkwW6OFSnoAVv4aKEfhZEKOpvkEKGD6GAa0VkGS1fkyprKJAfesnhmileQhTeZW1GgI3mpLmrz0d659cb4LaEiuoqyJ4aoiv3GXI5D1B",
+      "sha256": "e2cd98c4a0cdb17a67c779f9929810b109e7e09a56ec10edf485f68b0bbd7d67",
+      "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-lts-headers-6.18.68-1-x86_64.pkg.tar.zst"
     },
     "kernel": {
-      "pgpSig": "iQGzBAABCgAdFiEEiC3P5I4gUdSOJWKr87YHSI2zWkcFAmsRgIEACgkQ87YHSI2zWke+kAwAizEjxIuWHkSw6mAjHw5sbY7w7eM4acnuH/H/scGUPZEhLq1VxNnEuLiiV6MyHwa2qbmosFF/4OQhdJWWyKEvXoLVlhu5fxbMxPgsN2vjwX98SFq2nu5QWoyP+MHX2IbxiCs2GVdxg7jsF/w81HXEaC34K9wCaTPbPKanUi7O1cHtHFFB5v6h2NZtOxaFJose7WdlF8xFlpPsuGFM/zrkjrNOITncfSNANisZs2D9mDY3Vgv0pRvGmD6iOS9jxbBxyV/MpnTCOssKAYqfInjgcYgVLAdf7ExZ5RjocoFH3qqSy/L+fSrPPb+M3OTltpxH1DHndPjgtG1Si8y22l0NmklTekAeASw3DnmWmPhxvAiGJuR7j8Oi3bT+r9FkjvAr6fdKe33STMJimFDOdXHLVB6Fr8wkq8/EOL6WUMVAEaezQbYPA42apZJY8JmrVSuVv8qLKCAw1uSACFRnSm0irNUhljZHS7Ea+ywemscbeM+0vYi6WyKYa6OLecx+U6Xs",
-      "sha256": "0ffe344a1b501fb75b97a02b0e9a7812d2fb69bc0d196c18909078b204d7eeca",
-      "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-lts-6.18.66-2-x86_64.pkg.tar.zst"
+      "pgpSig": "iQGzBAABCgAdFiEEiC3P5I4gUdSOJWKr87YHSI2zWkcFAmsj/WoACgkQ87YHSI2zWkdFcwv9GBOP30q6jW12RAqr2ouiIxqVIrvKdDMg1z+A2O59wH19CvSe8b+t4W2/jK6zdkmPWErMJ3Z8EDqnmYHxKNixAvzjm10TMy5h3Ne7Tz3z24rASC4kkTC7yszwzjUTzSbpM0zZtEzsWIm7yyD4ZWCkGtq9mJVxdM3qKCYwavSu6ScBo16iuE6tDT6ExAj6OfvBaTxi+dkjQcioYfoV/i2Gr0qyZxJ1KkxgDXeZHPoGi652b3oKLY4FiKJQQ/dyyvK5yTiA7kj6BRNaIsR1iejAOu61aFK7uSkkB3VFfLoEJT3PT7RD/ni+va/+X0cvPtE062wdPs/AItVm9wRHfWPA6f081R7/T/GEtxu+xCcpIZEJ/zQJH/a90FKW2YuB79jJMXkkDL8D5JHYrqJUhZbUch1+UAe0kuXfVn3Fc1S+a6qQyKmayCnzxL0JMvh734ABJGsvUSjwpTtjr4uKnWH8gU4Fq2a6smTVjG41MTfYq80M9DcpORgHnyZrtZiZjnCb",
+      "sha256": "fbe433fdffa1d55f60aae26bdbf2ae7bbd7562418a66096dbcc97f52930efd4e",
+      "url": "https://mirror.cachyos.org/repo/x86_64/cachyos/linux-cachyos-lts-6.18.68-1-x86_64.pkg.tar.zst"
     },
-    "modDirVersion": "6.18.66-2-cachyos-lts",
-    "version": "6.18.66-2"
+    "modDirVersion": "6.18.68-1-cachyos-lts",
+    "version": "6.18.68-1"
   },
   "linux-cachyos-rc": {
     "headers": {
